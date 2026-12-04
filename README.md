@@ -1,36 +1,26 @@
 # Hospital-Management-System-Spring
 
-# UC3 – Patient Management CRUD
+# UC4 – Patient DTO Implementation
 
 ## Objective
-Implement patient record management through secured REST APIs.
+Separate API request and response data from persistence entities.
 
 ## Features Implemented
-- Patient entity and repository.
-- Service operations to add, retrieve, update, and delete patient records.
-- Patient REST endpoints protected by JWT authentication.
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | /api/patients | Add a patient |
-| GET | /api/patients | Retrieve all patients |
-| GET | /api/patients/{id} | Retrieve a patient |
-| PUT | /api/patients/{id} | Update a patient |
-| DELETE | /api/patients/{id} | Delete a patient |
+- PatientDto as the API representation of patient data.
+- PatientMapper conversions between PatientDto and Patient.
+- PatientService and PatientController use DTOs rather than exposing entities.
 
 ## Main Files
-- entity/Patient.java
-- repository/PatientRepository.java
+- dto/PatientDto.java
+- service/PatientMapper.java
 - service/PatientService.java
 - controller/PatientController.java
 
 ## Test Files
-- src/test/java/com/example/hms/entity/PatientTest.java
-- src/test/java/com/example/hms/repository/PatientRepositoryTest.java
+- src/test/java/com/example/hms/dto/PatientDtoTest.java
+- src/test/java/com/example/hms/service/PatientMapperTest.java
 - src/test/java/com/example/hms/service/PatientServiceTest.java
 - src/test/java/com/example/hms/controller/PatientControllerTest.java
 
 ## Outcome
-Patient CRUD operations are available through the authenticated API.
+Patient API operations exchange DTOs and keep persistence entities separate.
