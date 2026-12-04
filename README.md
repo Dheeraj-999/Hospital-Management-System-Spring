@@ -1,29 +1,25 @@
 # Hospital-Management-System-Spring
 
-# UC5 – Input Validation and Exception Handling
+# UC6 – Final Integration and Security Verification
 
 ## Objective
-Validate patient input and return consistent errors for invalid or missing resources.
+Verify the integrated registration, JWT security, patient CRUD, validation, and error handling flows.
 
-## Features Implemented
-- Bean validation for patient name, email, phone number, and date of birth.
-- Validation on patient create and update requests.
-- ResourceNotFoundException for missing patient records.
-- Centralized HTTP 400 validation and HTTP 404 not-found responses.
+## Verification Scenarios
+- Register and log in a user.
+- Reject protected API requests with missing or invalid JWTs.
+- Allow authenticated patient create, read, update, and delete operations.
+- Return HTTP 400 for invalid patient data and HTTP 404 for missing patients.
 
-## Main Files
-- dto/PatientDto.java
-- exception/ResourceNotFoundException.java
-- exception/GlobalExceptionHandler.java
-- service/PatientService.java
-- controller/PatientController.java
+## Test File
+- src/test/java/com/example/hms/integration/HospitalManagementIntegrationTest.java
 
-## Test Files
-- src/test/java/com/example/hms/dto/PatientDtoTest.java
-- src/test/java/com/example/hms/exception/ResourceNotFoundExceptionTest.java
-- src/test/java/com/example/hms/exception/GlobalExceptionHandlerTest.java
-- src/test/java/com/example/hms/service/PatientServiceTest.java
-- src/test/java/com/example/hms/controller/PatientControllerTest.java
+## Build Commands
+
+```powershell
+mvn clean test
+mvn clean package
+```
 
 ## Outcome
-Invalid patient input and missing resources produce predictable client error responses.
+The end-to-end API flows and their expected security and error responses are verified.
