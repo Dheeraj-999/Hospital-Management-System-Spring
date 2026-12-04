@@ -26,6 +26,11 @@ To establish the basic user structure and role management functionality for the 
 - entity/Role.java
 - repository/UserRepository.java
 
+## Test Files
+- src/test/java/com/example/hms/entity/UserTest.java
+- src/test/java/com/example/hms/entity/RoleTest.java
+- src/test/java/com/example/hms/repository/UserRepositoryTest.java
+
 ## Concepts Learned
 - Java enums
 - JPA entities
