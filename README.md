@@ -1,26 +1,29 @@
 # Hospital-Management-System-Spring
 
-# UC4 – Patient DTO Implementation
+# UC5 – Input Validation and Exception Handling
 
 ## Objective
-Separate API request and response data from persistence entities.
+Validate patient input and return consistent errors for invalid or missing resources.
 
 ## Features Implemented
-- PatientDto as the API representation of patient data.
-- PatientMapper conversions between PatientDto and Patient.
-- PatientService and PatientController use DTOs rather than exposing entities.
+- Bean validation for patient name, email, phone number, and date of birth.
+- Validation on patient create and update requests.
+- ResourceNotFoundException for missing patient records.
+- Centralized HTTP 400 validation and HTTP 404 not-found responses.
 
 ## Main Files
 - dto/PatientDto.java
-- service/PatientMapper.java
+- exception/ResourceNotFoundException.java
+- exception/GlobalExceptionHandler.java
 - service/PatientService.java
 - controller/PatientController.java
 
 ## Test Files
 - src/test/java/com/example/hms/dto/PatientDtoTest.java
-- src/test/java/com/example/hms/service/PatientMapperTest.java
+- src/test/java/com/example/hms/exception/ResourceNotFoundExceptionTest.java
+- src/test/java/com/example/hms/exception/GlobalExceptionHandlerTest.java
 - src/test/java/com/example/hms/service/PatientServiceTest.java
 - src/test/java/com/example/hms/controller/PatientControllerTest.java
 
 ## Outcome
-Patient API operations exchange DTOs and keep persistence entities separate.
+Invalid patient input and missing resources produce predictable client error responses.

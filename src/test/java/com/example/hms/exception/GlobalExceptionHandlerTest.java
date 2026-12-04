@@ -32,6 +32,15 @@ class GlobalExceptionHandlerTest {
     }
 
     @Test
+    void mapsMissingResourcesToNotFound() {
+        var response = handler.handleNotFound(
+                new ResourceNotFoundException("Patient not found with ID: 42"));
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        assertThat(response.getBody()).containsEntry("message", "Patient not found with ID: 42");
+    }
+
+    @Test
     void mapsUnknownErrorsToGenericServerError() {
         var response = handler.handleGeneralException(new IllegalStateException("private detail"));
 

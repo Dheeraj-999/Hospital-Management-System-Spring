@@ -59,6 +59,16 @@ class PatientServiceTest {
     }
 
     @Test
+    void throwsNotFoundWhenUpdatingOrDeletingUnknownPatient() {
+        when(repository.findById(42L)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.updatePatient(42L, new PatientDto()))
+                .isInstanceOf(ResourceNotFoundException.class);
+        assertThatThrownBy(() -> service.deletePatient(42L))
+                .isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
     void updatesExistingPatientFields() {
         Patient existing = new Patient();
         existing.setName("Old Name");
